@@ -22,20 +22,19 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'j1c=6$s-dh#$ywt@(q4cm=j&0c*!0x!e-qm6k1%yoliec(15tn'
 
 # Add your hosts to the list.
-ALLOWED_HOSTS = ['localhost', '127.0.0.1']
-
+ALLOWED_HOSTS = ['.render.com', 'localhost', '127.0.0.1']
 # Database
 DATABASES = {
     'default': {
         # for MySQl
-        'ENGINE': 'django.db.backends.mysql',
+        'ENGINE': 'django.db.backends.sqlite3',
         'PORT': '3306',
 
         # for PostgreSQL
         # "ENGINE": "django.db.backends.postgresql",
         # 'PORT': '5432',   # for PostgreSQL
 
-        'NAME': 'crm_db',
+        'NAME': 'db.sqlite3',
         'USER': 'crm_user',
         'PASSWORD': 'crmpass',
         'HOST': 'localhost',

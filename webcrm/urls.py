@@ -9,16 +9,17 @@ from django.conf.urls.i18n import i18n_patterns
 from common.views.favicon import FaviconRedirect
 from crm.views.contact_form import contact_form
 from massmail.views.get_oauth2_tokens import get_refresh_token
-
+from common.views.home import home as common_home  # Corrected import
 
 urlpatterns = [
     path('favicon.ico', FaviconRedirect.as_view()),
     path('voip/', include('voip.urls')),
     path(
         'OAuth-2/authorize/',
-        staff_member_required(get_refresh_token), 
+        staff_member_required(get_refresh_token),
         name='get_refresh_token'
-    ),   
+    ),
+    path('', common_home, name='home'),
 ]
 
 urlpatterns += static(
